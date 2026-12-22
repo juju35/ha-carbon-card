@@ -1,0 +1,27 @@
+{
+  "name": "ha-carbon-card",
+  "version": "1.0.0",
+  "description": "Illustrated Lovelace card for Home Assistant: how clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-carbon-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-carbon-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/ha-carbon-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots/carbon.mjs && node scripts/screenshots/animations.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.66.0"
+  }
+}
