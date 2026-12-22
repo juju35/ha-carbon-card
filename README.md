@@ -132,8 +132,8 @@ type: custom:carbon-mini-card
 | `fossil_entity` | string | the same device's | Both: the fossil share of the grid (%) |
 | `low` | number | from the last 4 weeks | Both: under it, the grid is *low* (g CO₂ per kWh) |
 | `high` | number | from the last 4 weeks | Both: from it on, the grid is *high* (g CO₂ per kWh) |
-| `appliances` | list | dishwasher, washing machine, car | Both, YAML only: the appliances compared (`name`, `icon`, `kwh` of a cycle); `[]` hides them |
-| `mix` | list | | Both, YAML only: a sensor per source of the power (`entity`, `name`), in any unit as long as it is the same |
+| `appliances` | list | dishwasher, washing machine, car | Both, YAML only: the appliances compared ([below](#appliances-and-sources)); `[]` hides them |
+| `mix` | list | | Both, YAML only: a sensor per source of the power ([below](#appliances-and-sources)), in any unit as long as it is the same |
 | `title` | string | `Grid carbon` | Card title |
 | `show_title` | boolean | `true` | Both: show the title |
 | `show_subtitle` | boolean | `true` | Both: the line under the title |
@@ -147,6 +147,27 @@ type: custom:carbon-mini-card
 | `animations` | boolean | `true` | Both: the turning wind turbines |
 | `zoom` | boolean | `true` | Mini card: the zoom button |
 | `language` | string | Home Assistant's | Advanced: one of the [languages](#translations) |
+
+### Appliances and sources
+
+| Option | Default | Description |
+|---|---|---|
+| `appliances[].name` | Appliance (translated) | Its name |
+| `appliances[].icon` | `mdi:power-plug` | Its icon |
+| `appliances[].kwh` | required | The energy of a cycle or a charge, in kWh |
+| `mix[].entity` | required | A sensor of the power or the share of one source; `mix` also takes the entity id alone |
+| `mix[].name` | the friendly name | Its name |
+
+By default the card compares a dishwasher (1.1 kWh), a washing machine (0.8 kWh) and a car charge (8 kWh).
+
+### Status
+
+| Status | When |
+|---|---|
+| Low (green) | The intensity is under `low` |
+| Medium (amber) | Between `low` and `high` |
+| High (red) | From `high` on |
+| Unavailable (grey) | The sensor gives no value, or none was found |
 
 ## Screenshots
 
