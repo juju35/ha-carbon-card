@@ -24,7 +24,7 @@ export default {
     no_history: "Az órák kitöltődnek, ahogy a Home Assistant rögzíti a szén-dioxid-intenzitást",
     sub_cleaner: "A szokásosnál tisztább",
     sub_usual: "Nagyjából a szokásos",
-    sub_dirtier: "A szokásosnál kevésbé tiszta",
+    sub_dirtier: "Rosszabb a szokásosnál",
     now: "Éppen most",
     updated: "frissítve",
     usual_at: "ilyenkor ({h}) szokásos: {v}",

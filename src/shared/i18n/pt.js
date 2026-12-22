@@ -24,7 +24,7 @@ export default {
     no_history: "As horas preenchem-se à medida que o Home Assistant regista a intensidade carbónica",
     sub_cleaner: "Mais limpa do que o habitual",
     sub_usual: "Como habitualmente",
-    sub_dirtier: "Menos limpa do que o habitual",
+    sub_dirtier: "Mais poluente que o normal",
     now: "Neste momento",
     updated: "atualizado",
     usual_at: "habitual às {h}: {v}",

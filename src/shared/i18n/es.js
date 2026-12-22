@@ -44,7 +44,7 @@ export default {
     washing_machine: "Lavadora",
     car: "Coche",
     appliance: "Aparato",
-    power: "De dónde viene la electricidad",
+    power: "Origen de la electricidad",
     low_carbon: "Baja en carbono",
     fossil: "Fósil",
     grid: "Red",

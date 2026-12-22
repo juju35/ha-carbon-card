@@ -24,7 +24,7 @@ export default {
     no_history: "Orele se completează pe măsură ce Home Assistant înregistrează intensitatea de carbon",
     sub_cleaner: "Mai curat decât de obicei",
     sub_usual: "Ca de obicei",
-    sub_dirtier: "Mai puțin curat decât de obicei",
+    sub_dirtier: "Mai poluant ca de obicei",
     now: "Chiar acum",
     updated: "actualizat",
     usual_at: "de obicei la {h}: {v}",

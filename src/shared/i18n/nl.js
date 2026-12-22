@@ -24,7 +24,7 @@ export default {
     no_history: "De uren vullen zich naarmate Home Assistant de CO₂-intensiteit registreert",
     sub_cleaner: "Schoner dan gewoonlijk",
     sub_usual: "Ongeveer als gewoonlijk",
-    sub_dirtier: "Minder schoon dan gewoonlijk",
+    sub_dirtier: "Vuiler dan gewoonlijk",
     now: "Op dit moment",
     updated: "bijgewerkt",
     usual_at: "gewoonlijk om {h}: {v}",
