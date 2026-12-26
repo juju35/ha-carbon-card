@@ -1,6 +1,6 @@
 {
   "name": "ha-carbon-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Illustrated Lovelace card for Home Assistant: how clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits.",
   "repository": {
     "type": "git",
