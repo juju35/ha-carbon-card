@@ -245,18 +245,24 @@ export class ScCard extends RcCard {
   // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
   // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
   // card, which moves its scroll position.
+  // The same content again is left alone (false): a sensor's decimals that nothing shows change several times a minute,
+  // and writing the card costs a layout. The caller then has nothing to bind either.
   _fill(className, html) {
+    const content = `${className}\n${html}`;
+    if (content === this._content) return false;
+    this._content = content;
     const card = this.shadowRoot.querySelector("ha-card");
     if (!card) {
       this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style><ha-card class="${className}">${html}</ha-card>`;
-      return;
+      return true;
     }
     card.className = className;
     card.innerHTML = html;
+    return true;
   }
 
   _shell(m, cls, html) {
-    this._fill(`${cls} tone t-${this._tone(m)}${this._dark() ? " dk" : ""}`, html);
+    return this._fill(`${cls} tone t-${this._tone(m)}${this._dark() ? " dk" : ""}`, html);
   }
 
   // The keyboard focus kept on the control that replaced the one redrawn (by its data-k).
@@ -282,15 +288,13 @@ export class ScCard extends RcCard {
   _draw(m) {
     if (!this._changed([m, [...this._open], this._night(), this._dark()])) return;
     const key = this._focusKey();
-    this._shell(m, "", this._header(m) + (m.hint ? `<div class="hint">${rcEsc(m.hint)}</div>` : this._body(m)));
-    this._wire(key);
+    if (this._shell(m, "", this._header(m) + (m.hint ? `<div class="hint">${rcEsc(m.hint)}</div>` : this._body(m)))) this._wire(key);
   }
 
   _drawMini(m) {
     if (!this._changed(["mini", m, this._night(), this._dark()])) return;
     const key = this._focusKey();
-    this._shell(m, this._config.illustration === false ? "" : "bn", `${this._header(m)}${m.hint ? "" : this._miniBody(m)}`);
-    this._wire(key);
+    if (this._shell(m, this._config.illustration === false ? "" : "bn", `${this._header(m)}${m.hint ? "" : this._miniBody(m)}`)) this._wire(key);
   }
 
   static styles = `

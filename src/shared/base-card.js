@@ -24,6 +24,7 @@ export class RcCard extends HTMLElement {
     this.toggleAttribute?.("hide-title", config.show_title === false);
     if (!this.shadowRoot) this._attach();
     this._sig = null;
+    this._content = null;
     this._render();
   }
 
@@ -166,6 +167,7 @@ export class RcCard extends HTMLElement {
         el.classList.remove("dragging");
         if (!cancelled) drag.end(ev.clientX);
         this._sig = null;
+        this._content = null;
       } else if (!mode && !cancelled) {
         onTap();
       }
